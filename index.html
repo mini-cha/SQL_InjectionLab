@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQLI-LAB (Level 1)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>[SYSTEM] SQLI-LAB LEVEL_01</h1>
+        <span class="auth-status">Auth: Simulation_Mode</span>
+    </header>
+
+    <main>
+        <section class="login-section">
+            <div class="input-group">
+                <label>USER_ID</label>
+                <input type="text" id="username" placeholder="Enter ID..." autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label>PASSWORD</label>
+                <input type="password" id="password" placeholder="Enter Password...">
+            </div>
+            <button id="loginBtn">EXECUTE AUTHENTICATION</button>
+        </section>
+
+        <section class="monitor-window">
+            <div class="window-label">LIVE_QUERY_MONITOR</div>
+            <code id="query-display">
+                <span class="sql-keyword">SELECT</span> * <span class="sql-keyword">FROM</span> users 
+                <span class="sql-keyword">WHERE</span> id = '<span class="sql-value" id="val-id"></span>' 
+                <span class="sql-keyword">AND</span> pw = '<span class="sql-value" id="val-pw"></span>';
+            </code>
+        </section>
+
+        <section id="system-log">
+            > 시스템 대기 중... 입력을 감지하세요.
+        </section>
+    </main>
+
+    <footer>
+        <h3>🛡️ 보안 대책 (Defense Strategy)</h3>
+        <p>현재 페이지는 사용자 입력을 쿼리 문자열에 직접 결합하는 <strong>Concatenation</strong> 방식을 사용하여 취약합니다.</p>
+        <p><strong>해결책:</strong> Prepared Statement(매개변수화 쿼리)를 사용하여 사용자 입력을 데이터로만 처리하고 쿼리 구조를 변경하지 못하도록 해야 합니다.</p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
